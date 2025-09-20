@@ -1,0 +1,47 @@
+{
+  "name": "ChatSession",
+  "type": "object",
+  "properties": {
+    "session_title": {
+      "type": "string",
+      "description": "Title of the chat session"
+    },
+    "document_id": {
+      "type": "string",
+      "description": "Related document ID if applicable"
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant"
+            ]
+          },
+          "content": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "topic": {
+      "type": "string",
+      "description": "Main topic of discussion"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "session_title"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "name": "Document",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Document title or name"
+    },
+    "document_type": {
+      "type": "string",
+      "enum": [
+        "rental_agreement",
+        "employment_contract",
+        "terms_of_service",
+        "loan_agreement",
+        "insurance_policy",
+        "nda",
+        "freelance_contract",
+        "purchase_agreement",
+        "other"
+      ],
+      "description": "Type of legal document"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "URL of the uploaded document"
+    },
+    "analysis_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "analyzing",
+        "completed",
+        "error"
+      ],
+      "default": "pending",
+      "description": "Status of AI analysis"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Plain language summary"
+    },
+    "overall_risk_level": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "description": "Overall risk assessment"
+    },
+    "key_points": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Key takeaways from the document"
+    },
+    "risk_clauses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "clause_text": {
+            "type": "string"
+          },
+          "risk_level": {
+            "type": "string",
+            "enum": [
+              "safe",
+              "medium",
+              "high"
+            ]
+          },
+          "explanation": {
+            "type": "string"
+          },
+          "recommendation": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Risky or notable clauses identified"
+    }
+  },
+  "required": [
+    "title",
+    "document_type"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "name": "UserProfile",
+  "type": "object",
+  "properties": {
+    "user_context": {
+      "type": "string",
+      "enum": [
+        "tenant",
+        "landlord",
+        "freelancer",
+        "employer",
+        "student",
+        "borrower",
+        "lender",
+        "consumer",
+        "business_owner"
+      ],
+      "description": "User's primary legal context"
+    },
+    "experience_level": {
+      "type": "string",
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "default": "beginner",
+      "description": "User's legal knowledge level"
+    },
+    "preferences": {
+      "type": "object",
+      "properties": {
+        "notification_frequency": {
+          "type": "string",
+          "enum": [
+            "daily",
+            "weekly",
+            "important_only"
+          ]
+        },
+        "explanation_depth": {
+          "type": "string",
+          "enum": [
+            "simple",
+            "detailed",
+            "technical"
+          ]
+        },
+        "learning_mode": {
+          "type": "boolean"
+        }
+      }
+    },
+    "areas_of_interest": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "real_estate",
+          "employment",
+          "contracts",
+          "intellectual_property",
+          "consumer_rights",
+          "business_law",
+          "family_law"
+        ]
+      }
+    }
+  },
+  "required": []
+}
